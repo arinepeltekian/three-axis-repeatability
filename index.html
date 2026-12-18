@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-axis repeatability demo</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101418;color:#f4f5f6}
+body{margin:0;background:radial-gradient(#28303a 1px,transparent 1px) 0 0/18px 18px}
+main{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}
+header{border-top:4px solid #ef5148;padding-top:16px;margin-bottom:24px}
+h1{font-size:clamp(28px,5vw,48px);margin:0}h2{font-size:1.2rem;margin-top:0}
+p{color:#c6cdd4;line-height:1.5}
+section{background:#191f25;border:1px solid #37424d;padding:clamp(12px,3vw,24px);margin-bottom:16px}
+.controls,.axes{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+button{background:#222b34;border:1px solid #607182;color:inherit;padding:8px 14px;border-radius:4px;font:inherit;cursor:pointer}
+#play{background:#b42c25;border-color:#ef5148}
+input{accent-color:#ef5148}#seek{flex:1;min-width:120px}
+canvas{display:block;width:100%;height:310px;background:#12171c}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #37424d}
+.caption{font-size:.9rem}a{color:#a8caff}
+</style>
+</head>
+<body><main>
+<header><h1>Three-axis repeatability</h1>
+<p>Interactive replay of a dial-indicator test. This demo uses simulated measurements in mm.</p></header>
+<section aria-labelledby="chart-title">
+<h2 id="chart-title">Probe contact drift</h2>
+<div class="controls"><button id="play" type="button">Play</button><button id="reset" type="button">Restart</button>
+<label for="seek">Contact set</label><input id="seek" type="range" min="1" max="30" value="30"><output id="count" for="seek"></output></div>
+<div class="axes" id="axes" aria-label="Visible axes"></div>
+<canvas id="chart" role="img" aria-label="X, Y and Z drift over 30 probe contacts"></canvas>
+<p class="caption">Each point shows how far a probe contact moved from that axis's first contact. White dashed lines mark the illustrative ±0.05 mm reference.</p>
+</section>
+<section aria-labelledby="summary-title">
+<h2 id="summary-title">End of test summary</h2>
+<table><thead><tr><th scope="col">Axis</th><th scope="col">Average drift (mm)</th><th scope="col">Contacts used</th><th scope="col">Compared with 0.05 mm</th></tr></thead><tbody id="summary"></tbody></table>
+<p class="caption">Average drift uses every contact through the selected set, including the first contact at zero. The reference gives a sense of scale. An <a href="https://www.iso.org/standard/22244.html">ISO 9283</a> pose repeatability result requires its own measurement procedure.</p>
+</section>
+</main>
+<script src="replay.js" defer></script>
+</body></html>
