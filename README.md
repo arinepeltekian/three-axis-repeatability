@@ -2,7 +2,7 @@
 
 [Open the interactive dashboard](https://arinepeltekian.github.io/three-axis-repeatability/)
 
-This project shows how a three-dial dashboard turns X, Y, and Z probe readings into traces and a per-axis drift summary. The public demo runs entirely in the browser and currently uses 30 simulated sets of probe contacts. Press **Play**, scrub to a contact set, or toggle individual axes to see how the traces and summary change.
+Explore the X, Y, and Z traces and compare each axis’s drift. The dashboard currently shows sample data while I prepare a recorded test to share.
 
 ## How the live system records data
 
@@ -18,9 +18,3 @@ SQLite stores the readings as decimal text and records missing or failed reads w
 4. **Average drift.** For each axis, subtract its first corrected contact from every corrected contact in the summary, then average those differences. The first contact contributes zero. Positive and negative shifts retain their sign.
 
 The summary compares the magnitude of average drift with the 0.05 mm Rosie 1400 pose-repeatability reference. For example, an average drift of −0.010 mm appears as **0.040 mm below** that reference. This bench comparison describes probe drift. ISO pose repeatability uses a separate test procedure. [ISO 9283](https://www.iso.org/standard/22244.html)
-
-## How the public replay works
-
-GitHub Pages serves the demo as static HTML and JavaScript. The browser generates the current sample readings, draws the three traces, and recalculates the summary when you move through them. You can also open [index.html](index.html) locally with [replay.js](replay.js) in the same folder. There are no hardware or server dependencies.
-
-The recorded-run version is being prepared using the RosieOS dashboard itself. Its archive view will read a single approved aligned CSV from GitHub Pages, using the same charts, controls, and analysis as the private dashboard. The public page currently shows the simulated demo while the three-probe run is pending.
